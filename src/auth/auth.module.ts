@@ -1,26 +1,11 @@
-import { Body, Controller, Get, HttpCode, Module, Post, UseGuards } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
-import { ThrottlerGuard } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Customer, Driver, User } from '../database/entities';
-import { Actor, CurrentActor, Public } from './access';
 import { AccessGuard } from './access.guard';
-import { AuthService, LoginDto } from './auth.service';
-
-@Controller('auth')
-class AuthController {
-  constructor(private readonly auth: AuthService) {}
-
-  @Public()
-  @UseGuards(ThrottlerGuard)
-  @Post('login')
-  @HttpCode(200)
-  login(@Body() dto: LoginDto) { return this.auth.login(dto); }
-
-  @Get('me')
-  me(@CurrentActor() actor: Actor) { return actor; }
-}
+import { AuthController } from './auth.controller';
+import { AuthService } from './auth.service';
 
 @Module({
   imports: [

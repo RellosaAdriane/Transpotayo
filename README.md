@@ -55,7 +55,7 @@ For the manual booking demo, work through Customer request, Driver completion, C
 1. Show the output of `npm.cmd run start:dev`, then send both requests in **System Checks**.
 2. In **Login**, send **[Admin] Login as admin** and **[Driver] Login as driver**. The second login supplies the driver ID for vehicle CRUD.
 3. In **Vehicles**, send the **[Admin]** requests **Create vehicle**, **Read vehicle**, **Update vehicle** and **Delete vehicle**. The expected responses are `201`, `200`, `200` and `204`. Send **Confirm deletion** to see `404`.
-4. Trace the create request from [VehiclesController](src/vehicles/vehicles.module.ts) to [VehiclesService](src/vehicles/vehicles.service.ts), then show the [Vehicle entity](src/database/entities.ts) and its repository write. Explain how the saved row becomes a JSON response.
+4. Trace the create request from [VehiclesController](src/vehicles/vehicles.controller.ts) to [VehiclesService](src/vehicles/vehicles.service.ts), then show the [Vehicle entity](src/database/entities.ts) and its repository write. Explain how the saved row becomes a JSON response.
 5. In **Login**, send **[Public] Protected route without token** and show `401`.
 6. In phpMyAdmin, show the driver and vehicles tables. Refresh the vehicles table after creating or updating the vehicle so you can show the row. After deleting it, refresh again to show its absence. The complete collection also leaves a completed ride and a paid payment for inspection.
 
